@@ -10,10 +10,10 @@ Where: `input` and `output` are Objects, and `exp` is a float.
 ***
 
 ### Crystallizer recipes are added in two ways (to separate dual-output recipes with single-output recipes):<br>
-**Single output**:<br>
+**Single output:**<br>
 `mods.abyssalcraft.Crystallizer.addSingleCrystallization(<input>, <output>, <exp>);`<br>
 Where: `input` and `output` are Objects, and `exp` is a float.<br>
-**Dual output**:<br>
+**Dual output:**<br>
 `mods.abyssalcraft.Crystallizer.addCrystallization(<input>, <output1>, <output2>, <exp>);`<br>
 Where: `input`, `output1` and `output2` are Objects, and `exp` is a float.<br>
 ***
@@ -32,3 +32,66 @@ Where: `unlocalizedName` is a String representing the ritual (later perfixed wit
 **They can also be removed**:<br>
 `mods.abyssalcraft.InfusionRitual.removeRitual(<output>)`<br>
 Where: `output` is the Object output of the ritual(s) you want to remove.
+***
+
+###Necronomicon Stuff:<br>
+As of ACI 1.4.0, you can now edit the Necronomicon! The things you can do is add/edit/remove Chapters (collections of Pages), and add/edit/remove Pages (simply a Page, can be plain text, an ItemStack, a Crafting Recipe or an Image with text underneath). There's currently 232 editable Pages, so you have A LOT of things to mess around with.<br>
+
+**Adding a Chapter:**<br>
+`mods.abyssalcraft.necronomicon.internal.addChapter(<uniqueidentifier>, <chaptertitle>, <necroDataUniqueidentifier>)`<br>
+Where:<br>
+`uniqueidentifier` is a String representing the Category (should be unique for the NecroData, eg. only a single Category can have a specific identifier)<br>
+`chaptertitle` is a String representing a title (either localized, if possible in the .zs file, or just a name)<br>
+`necroDataUniqueidentifier` is a String representing the NecroData you want to add your category to.<br>
+There will be a list at the bottom of the page naming all used NecroData and Category identifiers.<br>
+
+**Removing a Chapter:**<br>
+`mods.abyssalcraft.necronomicon.internal.removeChapter(<uniqueidentifier>, <necroDataUniqueidentifier>)`<br>
+Where:<br>
+`uniqueidentifier` is a String representing the Category (should be unique for the NecroData, eg. only a single Category can have a specific identifier) you want to remove<br>
+`necroDataUniqueidentifier` is a String representing the NecroData you want to remove the category from.<br>
+
+**Adding Pages:**<br>
+`mods.abyssalcraft.necronomicon.internal.addNormalPage(<pageNum>, <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
+
+`mods.abyssalcraft.necronomicon.internal.addItemPage(<pageNum>, <displayitem>, <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
+
+`mods.abyssalcraft.necronomicon.internal.addImagePage(<pageNum>, <resourcepath>, <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
+
+`mods.abyssalcraft.necronomicon.internal.addCraftingPage(<pageNum>, <output>, <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
+
+`mods.abyssalcraft.necronomicon.internal.addCraftingPage(<pageNum>, <output>, [inputs], <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
+
+Where:
+`pageNum` is a Integer representing the Page's number (setting that as the number of an already existing page will override it).<br>
+`pagetext` is a String representing the text displayed on the page (localized string or plain text).<br>
+`chapterIdentifier` is a String representing the identifier of the Chapter this Page should be added to.<br>
+`necrodataIdentifier` is a String representing the identifier of the NecroData the aforementioned Chapter belongs to.<br>
+`displayitem` is an ItemStack used to display on the Page. Only that type is allowed.<br>
+`resourcepath` is a String representing a resourcepath to an image (like 'modid:path/to/texture.png", or "path/to/texture.png" which would default to Minecraft's texture resources).<br>
+`output` is a Item/Block/ItemStack representing the output of a Crafting Recipe (if used without the array, any registered recipe will automatically be fetched).<br>
+`inputs` is an array of Items/Blocks/ItemStacks used to display the recipe (in cases where you want to show a specific recipe for something with multiple recipes). In it's code form, it can accept null values, as it requires 9 Objects (so if there's a substitute for null Objects, use that for any blanks in the recipe).<br>
+***
+
+###Used Identifiers:<br>
+It should be noted that not all Chapter identifiers are used in every NecroData instance.<br>
+
+**NecroData:**
+* greatoldones
+* overworld
+* abyssalwasteland
+* dreadlands
+* omothol
+* darkrealm
+* rituals
+
+**Chapter:**
+* outergods
+* greatoldones
+* materials
+* progression
+* entities
+* specialmaterials
+* armortools
+* gettingstarted
+* potentialenergy
