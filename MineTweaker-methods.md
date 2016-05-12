@@ -117,4 +117,4 @@ Where: `clazz` is a String representing the code path to a Entity class that ext
 **Blacklisting a Block**:<br>
 This method is not available for 1.7.10 (due to some required adjustments not being present at the time when that branch was discontinued).<br>
 `mods.abyssalcraft.shoggoth.addShoggothBlacklist(<block>)`<br>
-Where: `block` is an ItemStack containing a Block (<minecraft:dirt> for a Dirt Block etc.).<br>
+Where: `block` is an ItemStack containing a Block (`<minecraft:dirt>` for a Dirt Block etc.).<br>
