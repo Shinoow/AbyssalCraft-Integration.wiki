@@ -1,12 +1,15 @@
 As of version 1.2.0, AbyssalCraft Integration now has support for MineTweaker, allowing you to add recipes to AbyssalCraft machines through MineTweaker scripts.<br>
 The following information is meant for people who know how to use MineTweaker. If you are not one of them, [then click here](http://minetweaker3.powerofbytes.com/wiki/Main_Page#Tutorials_.281.7.X.29) for information on that.
 
-The integration allows you to add Transmutator recipes, Crystallizer recipes, Creation Rituals and Infusion Rituals.
+The integration allows you to add Transmutator recipes, Crystallizer recipes, Creation Rituals, Infusion Rituals, modify information displayed in the Necronomicon and also allows you to add things to the Lesser Shoggoth Block blacklist and Food list.
 ***
 
 ### Transmutator recipes are added this way:<br>
 `mods.abyssalcraft.Transmutator.addTransmutation(<input>, <output>, <exp>);`<br>
-Where: `input` and `output` are Objects, and `exp` is a float.
+Where: `input` and `output` are ItemStacks, and `exp` is a float.<br>
+**They can also be removed**:<br>
+`mods.abyssalcraft.Transmutator.removeTransmutation(<input>);`<br>
+Where: `input` is the input ItemStack that you want to remove a recipe for.
 ***
 
 ### Crystallizer recipes are added in two ways (to separate dual-output recipes with single-output recipes):<br>
@@ -15,7 +18,10 @@ Where: `input` and `output` are Objects, and `exp` is a float.
 Where: `input` and `output` are Objects, and `exp` is a float.<br>
 **Dual output:**<br>
 `mods.abyssalcraft.Crystallizer.addCrystallization(<input>, <output1>, <output2>, <exp>);`<br>
-Where: `input`, `output1` and `output2` are Objects, and `exp` is a float.<br>
+Where: `input`, `output1` and `output2` are ItemStacks, and `exp` is a float.<br>
+**They can also be removed**:<br>
+`mods.abyssalcraft.Crystallizer.removeCrystallization(<input>);`<br>
+Where: `input` is the input ItemStack that you want to remove a recipe for.
 ***
 
 ### Creation Rituals are added this way:<br>
@@ -34,7 +40,7 @@ Where: `unlocalizedName` is a String representing the ritual (later perfixed wit
 Where: `output` is the Object output of the ritual(s) you want to remove.
 ***
 
-###Necronomicon Stuff:<br>
+### Necronomicon Stuff:<br>
 As of ACI 1.4.0, you can now edit the Necronomicon! The things you can do is add/edit/remove Chapters (collections of Pages), and add/edit/remove Pages (simply a Page, can be plain text, an ItemStack, a Crafting Recipe or an Image with text underneath). There's currently 232 editable Pages, so you have A LOT of things to mess around with.<br>
 
 **Adding a Chapter:**<br>
@@ -84,6 +90,7 @@ It should be noted that not all Chapter identifiers are used in every NecroData 
 * omothol
 * darkrealm
 * rituals
+* miscinfo
 
 **Chapter:**
 * outergods
@@ -95,3 +102,19 @@ It should be noted that not all Chapter identifiers are used in every NecroData 
 * armortools
 * gettingstarted
 * potentialenergy
+* enchantments
+
+***
+
+### The Lesser Shoggoth Lists are used this way:<br>
+As of ACI 1.4.2, you can now add Blocks to the Lesser Shoggoth Block blacklist (used to prevent the Lesser Shoggoths from converting certain blocks into Shoggoth Ooze) and add Entities to the Lesser Shoggoth Food list (used to specify what the Lesser Shoggoth should consider food) through MineTweaker! Due to these lists being separated from the internal ones, they should be empty by default (unless another mod present adds things to them), so there will only be methods for adding things to them.
+
+**Listing an Entity as food**:<br>
+`mods.abyssalcraft.shoggoth.addShoggothFood(<clazz>)`<br>
+Where: `clazz` is a String representing the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity).<br>
+*Example:* `"net.minecraft.entity.monster.EntitySpider"` would point to the Spider Entity.<br>
+
+**Blacklisting a Block**:<br>
+This method is not available for 1.7.10 (due to some required adjustments not being present at the time when that branch was discontinued).<br>
+`mods.abyssalcraft.shoggoth.addShoggothBlacklist(<block>)`<br>
+Where: `block` is an ItemStack containing a Block (<minecraft:dirt> for a Dirt Block etc.).<br>
