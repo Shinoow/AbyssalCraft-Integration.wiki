@@ -68,15 +68,26 @@ Where:<br>
 
 `mods.abyssalcraft.necronomicon.internal.addCraftingPage(<pageNum>, <output>, [inputs], <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
 
+**1.8.9 and above only**
+`mods.abyssalcraft.necronomicon.internal.addURLPage(<pageNum>, <url>, <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
+
 Where:
 `pageNum` is a Integer representing the Page's number (setting that as the number of an already existing page will override it).<br>
 `pagetext` is a String representing the text displayed on the page (localized string or plain text).<br>
 `chapterIdentifier` is a String representing the identifier of the Chapter this Page should be added to.<br>
 `necrodataIdentifier` is a String representing the identifier of the NecroData the aforementioned Chapter belongs to.<br>
 `displayitem` is an ItemStack used to display on the Page. Only that type is allowed.<br>
-`resourcepath` is a String representing a resourcepath to an image (like 'modid:path/to/texture.png", or "path/to/texture.png" which would default to Minecraft's texture resources).<br>
+`resourcepath` is a String representing a ResourceLocation to an image (like 'modid:path/to/texture.png", or "path/to/texture.png" which would default to Minecraft's texture resources).<br>
 `output` is a Item/Block/ItemStack representing the output of a Crafting Recipe (if used without the array, any registered recipe will automatically be fetched).<br>
 `inputs` is an array of Items/Blocks/ItemStacks used to display the recipe (in cases where you want to show a specific recipe for something with multiple recipes). In it's code form, it can accept null values, as it requires 9 Objects (so if there's a substitute for null Objects, use that for any blanks in the recipe).<br>
+`url` is a website URL pointing to an image. The format of the image should be the same as that which you'd use for a ResourceLocation-based image.<br>
+
+**Removing a Page:**<br>
+`mods.abyssalcraft.necronomicon.internal.removePage(<pagenum>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
+Where:<br>
+`pageNum` is a Integer representing the number of the Page to be removed.<br>
+`chapterIdentifier` is a String representing the identifier of the Chapter this Page should be removed from.<br>
+`necrodataIdentifier` is a String representing the identifier of the NecroData the aforementioned Chapter belongs to.<br>
 ***
 
 ###Used Identifiers:<br>
