@@ -6,49 +6,132 @@ The integration allows you to add Transmutator recipes, Crystallizer recipes, Cr
 ***
 
 ### Transmutator recipes are added this way:<br>
-`mods.abyssalcraft.Transmutator.addTransmutation(<input>, <output>, <exp>);`<br>
-Where: `input` and `output` are ItemStacks, and `exp` is a float.<br>
-**They can also be removed**:<br>
-`mods.abyssalcraft.Transmutator.removeTransmutation(<input>);`<br>
+`mods.abyssalcraft.Transmutator.addTransmutation(<input>, <output>, <exp>);`
+
+Where: `input` and `output` are ItemStacks, and `exp` is a float.
+
+*Example:* `mods.abyssalcraft.Transmutator.addTransmutation(<minecraft:dirt>, <minecraft:diamond>, 0.5);`
+
+This would transmute a block of Dirt into a Diamond, and give you 0.5 exp per block transmuted.
+
+**They can also be removed**:
+
+`mods.abyssalcraft.Transmutator.removeTransmutation(<input>);`
+
 Where: `input` is the input ItemStack that you want to remove a recipe for.
+
+*Example:* `mods.abyssalcraft.Transmutator.removeTransmutation(<minecraft:dirt>);`
+
+This would remove the recipe we added adove, preventing you from transmuting Dirt into Diamonds.
 ***
 
 ### Crystallizer recipes are added in two ways (to separate dual-output recipes with single-output recipes):<br>
-**Single output:**<br>
-`mods.abyssalcraft.Crystallizer.addSingleCrystallization(<input>, <output>, <exp>);`<br>
-Where: `input` and `output` are Objects, and `exp` is a float.<br>
-**Dual output:**<br>
-`mods.abyssalcraft.Crystallizer.addCrystallization(<input>, <output1>, <output2>, <exp>);`<br>
-Where: `input`, `output1` and `output2` are ItemStacks, and `exp` is a float.<br>
-**They can also be removed**:<br>
-`mods.abyssalcraft.Crystallizer.removeCrystallization(<input>);`<br>
+**Single output:**
+
+`mods.abyssalcraft.Crystallizer.addSingleCrystallization(<input>, <output>, <exp>);`
+
+Where: `input` and `output` are Objects, and `exp` is a float.
+
+*Example:* `mods.abyssalcraft.Crystallizer.addSingleCrystallization(<minecraft:dirt>, <abyssalcraft:crystalshard:0> * 3, 0.5);`
+
+This would crystallize a block of Dirt into 3 Crystallized Iron Shards, and give you 0.5 exp per block crystallized.
+
+
+**Dual output:**
+
+`mods.abyssalcraft.Crystallizer.addCrystallization(<input>, <output1>, <output2>, <exp>);`
+
+Where: `input`, `output1` and `output2` are ItemStacks, and `exp` is a float.
+
+*Example:* `mods.abyssalcraft.Crystallizer.addCrystallization(<minecraft:dirt>, <abyssalcraft:crystalshard:0> * 3, <abyssalcraft:crystalshard:4> * 2, 0.5);`
+
+This would crystallize a block of Dirt into 3 Crystallized Iron Shards, 2 Crystallized Oxygen Shards and give you 0.5 exp per block crystallized.
+
+**They can also be removed**:
+
+`mods.abyssalcraft.Crystallizer.removeCrystallization(<input>);`
+
 Where: `input` is the input ItemStack that you want to remove a recipe for.
+
+*Example:* `mods.abyssalcraft.Crystallizer.removeCrystallization(<minecraft:dirt>);`
+
+This would remove the recipe(s) we added above, preventing you from doing any of the above crystallizations.
 ***
 
 ### Creation Rituals are added this way:<br>
-`mods.abyssalcraft.CreationRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <item>, [offerings])`<br>
-Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `remnantHelp` is whether or not Remnants should aid in performing the ritual (currently has no effect).<br> `item` and `offerings` is a Object respective an array of Objects (with the maximum amount of 8), where `item` is the output, and `offerings` are the input (eg. items placed on the pedestals) The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings can be OreDict entries as well as regular items.<br>
-**They can also be removed**:<br>
-`mods.abyssalcraft.CreationRitual.removeRitual(<output>)`<br>
+`mods.abyssalcraft.CreationRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <item>, [offerings])`
+
+Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `remnantHelp` is whether or not Remnants should aid in performing the ritual (currently has no effect).<br> `item` and `offerings` is a Object respective an array of Objects (with the maximum amount of 8), where `item` is the output, and `offerings` are the input (eg. items placed on the pedestals) The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings can be OreDict entries as well as regular items.
+
+*Example:* `mods.abyssalcraft.CreationRitual.addRitual("creationRitualTest", 0, -1, 1000, false, <minecraft:diamond>, [<minecraft:coal>, <minecraft:coal>, <minecraft:coal>, <minecraft:coal>, <minecraft:coal>, <minecraft:coal>, <minecraft:coal>, <minecraft:coal>]);`
+`game.setLocalization("ac.ritual.creationRitualTest", "Creation Ritual Test");`
+`game.setLocalization("ac.ritual.creationRitualTest.desc", "This is a test ritual, turning coal into diamonds!");`
+
+This would add a Creation Ritual that requires the base Necronomicon, can be performed anywhere, requires 1000 PE, doesn't require Remnants to be present (this feature was never properly implemented, so unless you purposely want to torture your users, set it to false), which creates a Diamond out of 8 Coal. The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
+
+**They can also be removed**:
+
+`mods.abyssalcraft.CreationRitual.removeRitual(<output>)`
+
 Where: `output` is the Object output of the ritual(s) you want to remove.
+
+*Example:* `mods.abyssalcraft.CreationRitual.removeRitual(<minecraft:diamond>);`
+
+This would remove the ritual we added above, preventing people from turning coal into diamonds through a Creation Ritual.
 ***
 
 ### Infusion Rituals are added this way:<br>
-`mods.abyssalcraft.InfusionRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <item>, <sacrifice>, [offerings])`<br>
-Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `remnantHelp` is whether or not Remnants should aid in performing the ritual (currently has no effect).<br> `item` , `sacrifice` and `offerings` are Objects respective an array of Objects (with the maximum amount of 8), where `item` is the output, `sacrifice` is the item placed on the altar and `offerings` are the input (eg. items placed on the pedestals). The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings and the sacrifice can be OreDict entries as well as regular items.<br>
-**They can also be removed**:<br>
-`mods.abyssalcraft.InfusionRitual.removeRitual(<output>)`<br>
+`mods.abyssalcraft.InfusionRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <item>, <sacrifice>, [offerings])`
+
+Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `remnantHelp` is whether or not Remnants should aid in performing the ritual (currently has no effect).<br> `item` , `sacrifice` and `offerings` are Objects respective an array of Objects (with the maximum amount of 8), where `item` is the output, `sacrifice` is the item placed on the altar and `offerings` are the input (eg. items placed on the pedestals). The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings and the sacrifice can be OreDict entries as well as regular items.
+
+*Example:* `mods.abyssalcraft.InfusionRitual.addRitual("infusionRitualTest", 4, 53, 10000, false, <minecraft:diamond>, <minecraft:dirt>, [<minecraft:dirt>, <minecraft:dirt>, <minecraft:dirt>, <minecraft:dirt>, <minecraft:dirt>, <minecraft:dirt>, <minecraft:dirt>, <minecraft:dirt>]);`
+`game.setLocalization("ac.ritual.infusionRitualTest", "Infusion Ritual Test");`
+`game.setLocalization("ac.ritual.infusionRitualTest.desc", "This is a test ritual, turning dirt into diamonds by infusing it with more Dirt!");`
+
+This would add a Infusion Ritual that requires the Abyssalnomicon, can only be performed in the Dark Realm, requires 10000 PE, doesn't require Remnants to be present (this feature was never properly implemented, so unless you purposely want to torture your users, set it to false), which creates a Diamond by infusing a block of Dirt with 8 blocks of Dirt. The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
+
+**They can also be removed**:
+
+`mods.abyssalcraft.InfusionRitual.removeRitual(<output>)`
+
 Where: `output` is the Object output of the ritual(s) you want to remove.
+
+*Example:* `mods.abyssalcraft.InfusionRitual.removeRitual(<minecraft:diamond>);`
+
+This would remove the ritual we added above, preventing people from turning coal into diamonds through a Infusion Ritual.
 ***
 
 ### Potion/AoE Potion Rituals are added this way:<br>
-`mods.abyssalcraft.PotionRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <potion>, [offerings])`<br>
-`mods.abyssalcraft.PotionAoERitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <potion>, [offerings])`<br>
-Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `remnantHelp` is whether or not Remnants should aid in performing the ritual (currently has no effect).<br> `offerings` is an array of Objects (with the maximum amount of 8), where `offerings` are the input (eg. items placed on the pedestals). The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings can be OreDict entries as well as regular items.<br> `potion` is the ID of the Potion to add/spread through the ritual (this is a numerical ID in 1.7.10).<br>
-**They can also be removed**:<br>
-`mods.abyssalcraft.PotionRitual.removeRitual(<output>)`<br>
-`mods.abyssalcraft.PotionAoERitual.removeRitual(<output>)`<br>
+`mods.abyssalcraft.PotionRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <potion>, [offerings])`
+
+`mods.abyssalcraft.PotionAoERitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <remnantHelp>, <potion>, [offerings])`
+
+Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `remnantHelp` is whether or not Remnants should aid in performing the ritual (currently has no effect).<br> `offerings` is an array of Objects (with the maximum amount of 8), where `offerings` are the input (eg. items placed on the pedestals). The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings can be OreDict entries as well as regular items.<br> `potion` is the ID of the Potion to add/spread through the ritual (this is a numerical ID in 1.7.10).
+
+*Example:* `mods.abyssalcraft.PotionRitual.addRitual("testpotionnormal", 0, -1, 1000, false, 0, [<minecraft:stone>, <minecraft:dirt>]);`
+`game.setLocalization("ac.ritual.testpotionnormal", "Test Potion Ritual");`
+`game.setLocalization("ac.ritual.testpotionnormal.desc", "Testing MineTweaker Potion Ritual creation!");`
+
+`mods.abyssalcraft.PotionAoERitual.addRitual("testpotionaoe", 0, -1, 1000, false, 0, [<minecraft:stone>]);`
+`game.setLocalization("ac.ritual.testpotionaoe", "Test Potion Ritual (AoE)");`
+`game.setLocalization("ac.ritual.testpotionaoe.desc", "Testing MineTweaker Potion Ritual creation! This one is the Area-of-Effect variant!");`
+
+These rituals adds a normal and a Area-of-effect Potion Ritual, which requ
+This would add both a normal and an Area-of-effect Potion Ritual that requires the base Necronomicon, can be performed anywhere, requires 1000 PE, doesn't require Remnants to be present (this feature was never properly implemented, so unless you purposely want to torture your users, set it to false), which inflicts the Speed Potion Effect from offering a block of Stone (and a block of Dirt for the normal variant). The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
+
+**They can also be removed**:
+
+`mods.abyssalcraft.PotionRitual.removeRitual(<output>)`
+
+`mods.abyssalcraft.PotionAoERitual.removeRitual(<output>)`
+
 Where: `output` is the ID if the Potion output of the ritual(s) you want to remove (this is a numerical ID in 1.7.10).
+
+*Example: `mods.abyssalcraft.PotionRitual.removeRitual(0)`<br>
+`mods.abyssalcraft.PotionAoERitual.removeRitual(0)`
+
+This would remove the rituals we added above, resulting in there not being any rituals for applying the Speed Potion Effect.
 ***
 
 ### Necronomicon Stuff:<br>
@@ -128,6 +211,10 @@ It should be noted that not all Chapter identifiers are used in every NecroData 
 As of ACI 1.4.2, you can now add Entities to the Lesser Shoggoth Food list (used to specify what the Lesser Shoggoth should consider food) through MineTweaker! Due to these lists being separated from the internal ones, they should be empty by default (unless another mod present adds things to them), so there will only be methods for adding things to them.
 
 **Listing an Entity as food**:<br>
-`mods.abyssalcraft.shoggoth.addShoggothFood(<clazz>)`<br>
-Where: `clazz` is a String representing the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity).<br>
-*Example:* `"net.minecraft.entity.monster.EntitySpider"` would point to the Spider Entity.<br>
+`mods.abyssalcraft.shoggoth.addShoggothFood(<clazz>)`
+
+Where: `clazz` is a String representing the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity).
+
+*Example:* `mods.abyssalcraft.shoggoth.addShoggothFood("net.minecraft.entity.monster.EntitySpider");`
+
+This would add the Spider as Shoggoth food.
