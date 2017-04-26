@@ -3,7 +3,7 @@ The following information is meant for people who know how to use MineTweaker. I
 
 The integration allows you to add Transmutator recipes, Crystallizer recipes, Creation Rituals, Infusion Rituals, modify information displayed in the Necronomicon and also allows you to add things to the Lesser Shoggoth Block blacklist and Food list.
 
-*Note: this is for 1.8.9+, check the other page for 1.7.10 methods, as some things were different back then*
+**Note: this is for 1.8.9+, check the other page for 1.7.10 methods, as some things were different back then**
 
 ***
 
