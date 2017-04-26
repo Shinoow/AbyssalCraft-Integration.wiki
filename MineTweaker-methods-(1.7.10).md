@@ -120,7 +120,6 @@ Where: `unlocalizedName` is a String representing the ritual (later perfixed wit
 `game.setLocalization("ac.ritual.testpotionaoe", "Test Potion Ritual (AoE)");`
 `game.setLocalization("ac.ritual.testpotionaoe.desc", "Testing MineTweaker Potion Ritual creation! This one is the Area-of-Effect variant!");`
 
-These rituals adds a normal and a Area-of-effect Potion Ritual, which requ
 This would add both a normal and an Area-of-effect Potion Ritual that requires the base Necronomicon, can be performed anywhere, requires 1000 PE, doesn't require Remnants to be present (this feature was never properly implemented, so unless you purposely want to torture your users, set it to false), which inflicts the Speed Potion Effect from offering a block of Stone (and a block of Dirt for the normal variant). The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
 
 **They can also be removed**:
@@ -129,7 +128,7 @@ This would add both a normal and an Area-of-effect Potion Ritual that requires t
 
 `mods.abyssalcraft.PotionAoERitual.removeRitual(<output>)`
 
-Where: `output` is the ID if the Potion output of the ritual(s) you want to remove (this is a numerical ID in 1.7.10).
+Where: `output` is the ID of the Potion output of the ritual(s) you want to remove (this is a numerical ID in 1.7.10).
 
 *Example: `mods.abyssalcraft.PotionRitual.removeRitual(0)`<br>
 `mods.abyssalcraft.PotionAoERitual.removeRitual(0)`
