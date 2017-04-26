@@ -22,7 +22,7 @@ Where: `input` is the input ItemStack that you want to remove a recipe for.
 
 *Example:* `mods.abyssalcraft.Transmutator.removeTransmutation(<minecraft:dirt>);`
 
-This would remove the recipe we added adove, preventing you from transmuting Dirt into Diamonds.
+This would remove the recipe we added above, preventing you from transmuting Dirt into Diamonds.
 ***
 
 ### Crystallizer recipes are added in two ways (to separate dual-output recipes with single-output recipes):<br>
