@@ -23,6 +23,7 @@ Where: `input` is the input ItemStack that you want to remove a recipe for.
 *Example:* `mods.abyssalcraft.Transmutator.removeTransmutation(<minecraft:dirt>);`
 
 This would remove the recipe we added above, preventing you from transmuting Dirt into Diamonds.
+
 ***
 
 ### Crystallizer recipes are added in two ways (to separate dual-output recipes with single-output recipes):<br>
@@ -35,7 +36,6 @@ Where: `input` and `output` are Objects, and `exp` is a float.
 *Example:* `mods.abyssalcraft.Crystallizer.addSingleCrystallization(<minecraft:dirt>, <abyssalcraft:crystalshard:0> * 3, 0.5);`
 
 This would crystallize a block of Dirt into 3 Crystallized Iron Shards, and give you 0.5 exp per block crystallized.
-
 
 **Dual output:**
 
@@ -56,6 +56,7 @@ Where: `input` is the input ItemStack that you want to remove a recipe for.
 *Example:* `mods.abyssalcraft.Crystallizer.removeCrystallization(<minecraft:dirt>);`
 
 This would remove the recipe(s) we added above, preventing you from doing any of the above crystallizations.
+
 ***
 
 ### Creation Rituals are added this way:<br>
@@ -78,6 +79,7 @@ Where: `output` is the Object output of the ritual(s) you want to remove.
 *Example:* `mods.abyssalcraft.CreationRitual.removeRitual(<minecraft:diamond>);`
 
 This would remove the ritual we added above, preventing people from turning coal into diamonds through a Creation Ritual.
+
 ***
 
 ### Infusion Rituals are added this way:<br>
@@ -100,6 +102,7 @@ Where: `output` is the Object output of the ritual(s) you want to remove.
 *Example:* `mods.abyssalcraft.InfusionRitual.removeRitual(<minecraft:diamond>);`
 
 This would remove the ritual we added above, preventing people from turning coal into diamonds through a Infusion Ritual.
+
 ***
 
 ### Potion/AoE Potion Rituals are added this way:<br>
@@ -132,6 +135,7 @@ Where: `output` is the ID if the Potion output of the ritual(s) you want to remo
 `mods.abyssalcraft.PotionAoERitual.removeRitual(0)`
 
 This would remove the rituals we added above, resulting in there not being any rituals for applying the Speed Potion Effect.
+
 ***
 
 ### Necronomicon Stuff:<br>
@@ -178,6 +182,7 @@ Where:<br>
 `pageNum` is a Integer representing the number of the Page to be removed.<br>
 `chapterIdentifier` is a String representing the identifier of the Chapter this Page should be removed from.<br>
 `necrodataIdentifier` is a String representing the identifier of the NecroData the aforementioned Chapter belongs to.<br>
+
 ***
 
 ### Used Identifiers:<br>
