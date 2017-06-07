@@ -243,8 +243,8 @@ It should be noted that not all Chapter identifiers are used in every NecroData 
 
 ***
 
-### The Lesser Shoggoth Lists are used this way:<br>
-As of ACI 1.4.2, you can now add Blocks to the Lesser Shoggoth Block blacklist (used to prevent the Lesser Shoggoths from converting certain blocks into Shoggoth Ooze) and add Entities to the Lesser Shoggoth Food list (used to specify what the Lesser Shoggoth should consider food) through MineTweaker! Due to these lists being separated from the internal ones, they should be empty by default (unless another mod present adds things to them), so there will only be methods for adding things to them.
+### The Lesser Shoggoth List is used this way:<br>
+As of ACI 1.4.2, you can now add Entities to the Lesser Shoggoth Food list (used to specify what the Lesser Shoggoth should consider food) through MineTweaker! Due to this list being separated from the internal one, it should be empty by default (unless another mod present adds things to it), so there will only be methods for adding things to it.
 
 **Listing an Entity as food**:
 
@@ -256,12 +256,23 @@ Where: `clazz` is a String representing the code path to a Entity class that ext
 
 This would add the Spider as Shoggoth food.
 
-**Blacklisting a Block**:
+***
 
-`mods.abyssalcraft.shoggoth.addShoggothBlacklist(<block>)`
+### Upgrade Kit recipes are added this way:<br>
+`mods.abyssalcraft.UpgradeKit.addUpgrade(<kit>, <input>, <output>);`
 
-Where: `block` is an ItemStack containing a Block (`<minecraft:dirt>` for a Dirt Block etc.).
+Where: `input` and `output` are ItemStacks, and `kit` is an ItemStack containing a Upgrade Kit item.
 
-*Example:* `mods.abyssalcraft.shoggoth.addShoggothBlacklist<minecraft:gold_ore>);`
+*Example:* `mods.abyssalcraft.UpgradeKit.addUpgrade(<abyssalcraft:cobbleu>, <minecraft:planks:*>, <minecraft:cobblestone>);`
 
-This would blacklist Gold Ore from being converted into Shoggoth Ooze.
+This would upgrade any vanilla Plank block into a block of Cobblestone.
+
+**They can also be removed**:
+
+`mods.abyssalcraft.UpgradeKit.removeUpgrade(<input>);`
+
+Where: `input` is the input ItemStack that you want to remove a recipe for.
+
+*Example:* `mods.abyssalcraft.UpgradeKit.removeUpgrade(<minecraft:planks:*>);`
+
+This would remove the recipe we added above, preventing you from upgrading Planks to Cobblestone.
