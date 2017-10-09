@@ -184,7 +184,7 @@ If you wanted to, you could replace `minecraft:zombie` (`Zombie` in 1.10.2) with
 
 `mods.abyssalcraft.SummonRitual.removeRitual(<entity>)`
 
-Where: `entity` is either the Entity Id ("modid:name" or "name") or the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity, "example.path.to.an.EntityClass").
+Where: `entity` is either the Entity ID ("modid:name" or "name") or the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity, "example.path.to.an.EntityClass").
 
 *Example:* `mods.abyssalcraft.SummonRitual.removeRitual(<minecraft:zombie>);`
 
