@@ -152,7 +152,7 @@ Where: `unlocalizedName` is a String representing the ritual (later perfixed wit
 `game.setLocalization("ac.ritual.testenchantment", "Test Enchantment Ritual");`
 `game.setLocalization("ac.ritual.testenchantment.desc", "Testing MineTweaker Enchantment Ritual creation! This ritual applies the Sharpness Enchantment!");`
 
-This would add a Enchantment Ritual that requires the base Necronomicon, can be performed anywhere, requires 1000 PE, doesn't require a living sacrifice, which applies the Sharpness Enchantment by offering a wooden plank registered in the Ore Dictionary, a block of Obsidian and a String. For legacy reasons, you don't need to include the `nbt` parameter if you don't intend to have NBT sensitive inputs (as it defaults to not being NBT sensitive). The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
+This would add a Enchantment Ritual that requires the base Necronomicon, can be performed anywhere, requires 100 PE, doesn't require a living sacrifice, which applies the Sharpness Enchantment by offering a wooden plank registered in the Ore Dictionary, a block of Obsidian and a String. For legacy reasons, you don't need to include the `nbt` parameter if you don't intend to have NBT sensitive inputs (as it defaults to not being NBT sensitive). The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
 
 **They can also be removed**:
 
@@ -160,9 +160,35 @@ This would add a Enchantment Ritual that requires the base Necronomicon, can be 
 
 Where: `output` is the Enchantment ID used in the enchantment ritual(s) you want to remove.
 
-*Example:* `mods.abyssalcraft.InfusionRitual.removeRitual(<minecraft:sharpness>);`
+*Example:* `mods.abyssalcraft.EnchantmentRitual.removeRitual(<minecraft:sharpness>);`
 
 This would remove the ritual we added above, resulting in there not being any rituals for applying the Sharpness Enchantment.
+
+***
+
+### Summoning Rituals are added this way:<br>
+`mods.abyssalcraft.SummonRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <livingSacrifice>, <entity>, [offerings], nbt*)`
+
+Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `livingSacrifice` is whether or not the rituals requires a living sacrifice (animals make pretty good sacrifices).<br> `offerings` is an array of Objects (with the maximum amount of 8), where `offerings` are the input (eg. items placed on the pedestals). The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings can be OreDict entries as well as regular items.<br> `entity` is a String representing either the ID of an Entity ("modid:name", "name" in 1.10.2, whatever you would put in the /summon command), or the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity, "example.path.to.an.EntityClass").<br> `nbt` is a flag that determines if the ritual offerings should be NBT sensitive (eg. you can have it require a specific tag to be present on the inputs, and the ritual won't go through unless that tag is present), this is currently used for the rituals involving Buckets with the various fluids added by the mod (in Minecraft 1.9 and above), as those Items store their specific data in their NBT.<br>
+\*This is optional
+
+*Example:* `mods.abyssalcraft.SummonRitual.addRitual("testsummon", 0, -1, 100, false, "minecraft:zombie", [<ore:oreIron>, <minecraft:cobblestone>, <minecraft:stick>]);`
+`game.setLocalization("ac.ritual.testenchantment", "Test Summoning Ritual");`
+`game.setLocalization("ac.ritual.testenchantment.desc", "Testing MineTweaker Summoning Ritual creation! This ritual summons a Zombie!");`
+
+This would add a Summoning Ritual that requires the base Necronomicon, can be performed anywhere, requires 100 PE, doesn't require a living sacrifice, which summons a Zombie by offering a Iron Ore registered in the Ore Dictionary, a block of Cobblestone and a Stick. For legacy reasons, you don't need to include the `nbt` parameter if you don't intend to have NBT sensitive inputs (as it defaults to not being NBT sensitive). The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
+
+If you wanted to, you could replace `minecraft:zombie` (`Zombie` in 1.10.2) with `net.minecraft.entity.monster.EntityZombie` for the same effect, but the String ID is more convenient to use (and the code path one is gonna be phased out in favor of the other).
+
+**They can also be removed**:
+
+`mods.abyssalcraft.SummonRitual.removeRitual(<entity>)`
+
+Where: `entity` is either the Entity Id ("modid:name" or "name") or the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity, "example.path.to.an.EntityClass").
+
+*Example:* `mods.abyssalcraft.SummonRitual.removeRitual(<minecraft:zombie>);`
+
+This would remove the ritual we added above, resulting in there not being any rituals for summoning Zombies.
 
 ***
 
@@ -194,7 +220,6 @@ Where:<br>
 
 `mods.abyssalcraft.necronomicon.internal.addCraftingPage(<pageNum>, <output>, [inputs], <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
 
-**1.8.9 and above only**
 `mods.abyssalcraft.necronomicon.internal.addURLPage(<pageNum>, <url>, <pagetext>, <chapterIdentifier>, <necrodataIdentifier>)`<br>
 
 Where:
@@ -276,3 +301,56 @@ Where: `input` is the input ItemStack that you want to remove a recipe for.
 *Example:* `mods.abyssalcraft.UpgradeKit.removeUpgrade(<minecraft:planks:*>);`
 
 This would remove the recipe we added above, preventing you from upgrading Planks to Cobblestone.
+
+***
+
+### Gateway Key Overrides are added this way:<br>
+`mods.abyssalcraft.GatewayKey.addOverride(<dimId>, <type>);`
+
+Where: `dimId` and `type` are Integers, first one representing the ID of the dimension you want to add an override for, and the second represents which portal to create (0 = The Abyssal Wasteland, 1 = The Dreadlands, 2 = Omothol).
+
+*Example:* `mods.abyssalcraft.GatewayKey.addOverride(10, 2);`
+
+This adds a Gateway Key override for The Beneath (default dim ID for this dimension is 10), allowing you to place Omothol portals in there.
+
+***
+
+### Ritual functionality can be expanded to additional dimensions this way:<br>
+`mods.abyssalcraft.Rituals.mapDimensionToBookType(<dim>, <bookType>);`
+
+Where: `dim` and `bookType` are Integers, first one representing the ID of the dimension you want to add ritual functionality to (can't be -1 or 1), and the second represents the minimum Necronomicon book type required for any ritual functionality (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon).
+
+*Example:* `mods.abyssalcraft.Rituals.mapDimensionToBookType(10, 4);`
+
+This maps The Beneath (again, default dim ID 10) to the Abyssalnomicon, allowing that to be used for ritual functionality inside that dimension.
+
+### Dimension names are mapped to the Necronomicon this way:<br>
+`mods.abyssalcraft.Rituals.mapDimensionToName(<dim>, <name>);`
+
+Where: `dim` is the Integer ID of the dimension, and `name` is a String representing the name of the dimension.
+
+*Example:* `mods.abyssalcraft.Rituals.mapDimensionToName(10, "The Beneath);`
+
+This maps The Beneath (yadda yadda default dim ID) to be displayed in the Necronomicon as "The Beneath" for dimension-specific rituals.
+
+### You can map the booktype and name in a single method:<br>
+`mods.abyssalcraft.Rituals.mapDimensionToBookTypeAndName(<dim>, <bookType>, <name>);`
+
+Which combines the above 2 methods, mapping both a dimension to a book type and the same dimension to a name displayed for dimension-specific rituals.
+
+*Example:* `mods.abyssalcraft.Rituals.mapDimensionToBookTypeAndName(10, 4, "The Beneath");`
+
+There isn't really a reason not to use the combined method right away, but some edge case where only one method is required could pop up in the future ¯\_(ツ)_/¯
+
+***
+
+### Ritual Stages are added this way (1.11.2+):<br>
+`mods.abyssalcraft.RitualStages.addRitualStage(<stage>, <ritual>);`
+
+Where: `stage` and `ritual` are two Strings, first one representing the stage you want to lock the ritual behind, second the unlocalized name of the ritual (you can use the command `/acritual` in-game to either print out the unlocalized names of all registered rituals in chat or write a list with more detailed information to a text file).
+
+**This feature requires that the [Game Stages](https://minecraft.curseforge.com/projects/game-stages) mod is installed!**
+
+*Example:* `mods.abyssalcraft.RitualStages.addRitualStage("one", "transmutationGem");`
+
+This would lock the ritual for creating a Transmutation Gem to those that haven't advanced to stage `one`.
