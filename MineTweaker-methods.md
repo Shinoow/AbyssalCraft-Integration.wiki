@@ -344,6 +344,57 @@ There isn't really a reason not to use the combined method right away, but some 
 
 ***
 
+### Ritual Properties can be modified this way:<br>
+`mods.abyssalcraft.Rituals.modifyRitualBookType(String name, int bookType);
+mods.abyssalcraft.Rituals.modifyRitualDimension(String name, int dimension);
+mods.abyssalcraft.Rituals.modifyRitualSacrificeRequirement(String name, boolean requiresSacrifice);
+mods.abyssalcraft.Rituals.modifyRitualEnergyRequirement(String name, float requiredEnergy);
+mods.abyssalcraft.Rituals.modifyRitualSacrifice(String name, IIngredient sacrifice);
+mods.abyssalcraft.Rituals.modifyRitualNbtSensitivity(String name, boolean nbtSensitive);
+mods.abyssalcraft.Rituals.modifyRitualNbtSensitivitySacrifice(String name, boolean nbtSensitiveSacrifice);
+mods.abyssalcraft.Rituals.modifyRitualOfferings(String name, IIngredient[] offerings);
+mods.abyssalcraft.Rituals.modifyRitualReplaceOffering(String name, IIngredient original, IIngredient replace, boolean nbt);`
+
+Where: `name` is the unlocalized name of the ritual (can be fetched through the `/acritual` command, don't include the "ac.ritual." prefix), the second parameter in the various methods is the property of the ritual you wish to change (the ritual altar sacrifice in `modifyRitualSacrifice` can only be modified if the ritual has a value assigned there prior to the modification, and the `nbt` boolean in `modifyRitualReplaceOffering` only needs to be true if the offering that's being replaced is nbt sensitive).
+
+As of writing this, it's pretty late, so examples won't be available right now, but when I've added examples, this paragraph will be removed!
+
+***
+
+### Materializer recipes are added this way:<br>
+`mods.abyssalcraft.Materializer.addMaterialization(IItemStack output, IItemStack[] input);`
+
+Where: `output` is what the Materializer should produce from the `input` array (which can have a maximum size of 5, **where any input has to be a crystal**, which can easily be checked either by the script throwing errors or the item/block can be placed in a crystal bag, look a bit further down for a method used to make something count as a crystal).
+
+*Example:* `mods.abyssalcraft.Materializer.addMaterialization(<minecraft:dirt>, [<abyssalcraft:crystal:4>, <abyssalcraft:crystalshard:10>*4]);`
+
+This will enable you to materialize dirt from 1 Crystallized Oxygen and 4 Crystallized Methane Shards.
+
+**They can also be removed**:
+
+`mods.abyssalcraft.Materializer.removeMaterialization(IItemStack output);`
+
+Where: `output` is the materialization result you wish to remove the recipe for.
+
+*Example:* `mods.abyssalcraft.Materializer.removeMaterialization(<minecraft:elytra>);`
+
+This will remove the Materializer recipe for the Elytra.
+
+***
+
+### Crystals are added to the Crystal List this way:<br>
+`mods.abyssalcraft.Materializer.addCrystal(IItemStack stack);`
+
+Where: `stack` is an ItemStack containing whatever you want to include in the Crystal List. By adding something to this list, it becomes a valid recipe component for the Materializer, and can conveniently be placed in a Crystal Bag.
+
+**It's very important that you run this method BEFORE using the item/block as a recipe component in a materialization recipe!**
+
+*Example:* `mods.abyssalcraft.Materializer.addCrystal(<minecraft:diamond>);`
+
+This allows diamonds to be treated as crystals.
+
+***
+
 ### Ritual Stages are added this way (1.11.2+):<br>
 `mods.abyssalcraft.RitualStages.addRitualStage(<stage>, <ritual>);`
 
