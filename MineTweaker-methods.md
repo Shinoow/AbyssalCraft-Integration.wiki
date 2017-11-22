@@ -357,7 +357,41 @@ mods.abyssalcraft.Rituals.modifyRitualReplaceOffering(String name, IIngredient o
 
 Where: `name` is the unlocalized name of the ritual (can be fetched through the `/acritual` command, don't include the "ac.ritual." prefix), the second parameter in the various methods is the property of the ritual you wish to change (the ritual altar sacrifice in `modifyRitualSacrifice` can only be modified if the ritual has a value assigned there prior to the modification, and the `nbt` boolean in `modifyRitualReplaceOffering` only needs to be true if the offering that's being replaced is nbt sensitive).
 
-As of writing this, it's pretty late, so examples won't be available right now, but when I've added examples, this paragraph will be removed!
+*Example:* `mods.abyssalcraft.Rituals.modifyRitualBookType("oblivionCatalyst", 1);`
+
+This sets the required book type for the Oblivion Catalyst ritual to 1 (Abyssal Wasteland Necronomicon).
+
+`mods.abyssalcraft.Rituals.modifyRitualDimension("oblivionCatalyst", 50);`
+
+This sets the required dimension for the Oblivion Catalyst ritual to The Abyssal Wasteland.
+
+`mods.abyssalcraft.Rituals.modifyRitualSacrificeRequirement("oblivionCatalyst", false);`
+
+This sets the sacrifice requirement of the Oblivion Catalyst ritual to false (making it no longer require a sacrifice).
+
+`mods.abyssalcraft.Rituals.modifyRitualEnergyRequirement("oblivionCatalyst", 10000);`
+
+This sets the energy requirement for the Oblivion Catalyst ritual to 10000 PE.
+
+`mods.abyssalcraft.Rituals.modifyRitualSacrifice("oblivionCatalyst", <minecraft:nether_star>);`
+
+This sets the altar sacrifice for the Oblivion Catalyst ritual to a Nether Star. This won't have any effect if the ritual doesn't require an altar sacrifice.
+
+`mods.abyssalcraft.Rituals.modifyRitualNbtSensitivity("oblivionCatalyst", true);`
+
+This sets the offering NBT sensitivity of the Oblivion Catalyst ritual to true, requiring any placed offering to have identical NBT tags to that of the ones the ritual requires. This is useful if the offerings are things like Enchanted Books.
+
+`mods.abyssalcraft.Rituals.modifyRitualNbtSensitivitySacrifice("oblivionCatalyst", true);`
+
+This sets the altar sacrifice NBT sensitivity of the Oblivion Catalyst ritual to true, require the placed altar sacrifice to have identical NBT tags to that of the one the ritual requires. Like with the offerings one, useful for things like Enchanted Books.
+
+`mods.abyssalcraft.Rituals.modifyRitualOfferings("oblivionCatalyst", [<minecraft:coal>, <minecraft:dirt>, <minecraft:coal>, <minecraft:dirt>, <minecraft:coal>, <minecraft:dirt>, <minecraft:coal>, <minecraft:dirt>]);`
+
+This sets the offerings for the Oblivion Catalyst rituals to Coal and Dirt.
+
+`mods.abyssalcraft.Rituals.modifyRitualReplaceOffering("oblivionCatalyst", <minecraft:dirt>, <minecraft:diamond>, false);`
+
+This replaces the any offering of Dirt with Diamonds (provided there was any Dirt to replace) in the Oblivion Catalyst ritual. As neither of them were NBT sensitive, it wasn't set to check for NBT sensitivity prior to the replacement.
 
 ***
 
