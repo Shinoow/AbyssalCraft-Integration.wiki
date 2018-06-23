@@ -1,6 +1,6 @@
 Here's a list of useful IDs and whatnot for various objects in AbyssalCraft that can be handy to have around when configuring a modpack (or something along the lines of that).
 
-# Biome IDs
+# Biomes
 |Name  |ID |
 |------|-----|
 |Darklands| `abyssalcraft:darklands`|
@@ -14,8 +14,11 @@ Here's a list of useful IDs and whatnot for various objects in AbyssalCraft that
 |Purified Dreadlands| `abyssalcraft:purified_dreadlands`|
 |Dreadlands Forest| `abyssalcraft:dreadlands_forest`|
 |Dreadlands Mountains| `abyssalcraft:dreadlands_mountains`|
+|Omothol| `abyssalcraft:omothol`|
+|Dark Realm| `abyssalcraft:dark_realm`|
+|Purged| `abyssalcraft:purged`|
 
-# Enchantment IDs
-# Potion IDs
-# Dimension IDs (they're in the config file)
-# Entity IDs
+# Enchantments
+# Potions
+# Dimensions
+# Entities
