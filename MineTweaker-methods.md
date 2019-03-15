@@ -167,16 +167,23 @@ This would remove the ritual we added above, resulting in there not being any ri
 ***
 
 ### Summoning Rituals are added this way:<br>
-`mods.abyssalcraft.SummonRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <livingSacrifice>, <entity>, [offerings], nbt*)`
+`mods.abyssalcraft.SummonRitual.addRitual(<unlocalizedName>, <bookType>, <dimension>, <requiredEnergy>, <livingSacrifice>, <entity>, [offerings], nbt*, customNBT*)`
 
 Where: `unlocalizedName` is a String representing the ritual (later perfixed with "ac.ritual", and with a decription String which is "ac.ritual.\<unlocalizedName\>.desc").<br> `bookType` and `dimension` are integers, where bookType is the Necronomicon "level" required in order to perform the ritual (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon) and dimension is the dimension where you can perform it (current ones are the Overworld, the Abyssal Wasteland, the Dreadlands, Omothol and the Dark Realm, unless a mod adds support for it's dimension). If you specify the dimension as -1, the ritual can be performed in any available dimension.<br> `requiredEnergy` is a float representing the amount of Potential Energy required in order to perform the ritual (currently has no use, unless the AbyssalCraft version used is later than 1.8.9, in which Potential Energy should be implemented into the mod).<br> `livingSacrifice` is whether or not the rituals requires a living sacrifice (animals make pretty good sacrifices).<br> `offerings` is an array of Objects (with the maximum amount of 8), where `offerings` are the input (eg. items placed on the pedestals). The offerings should be specified as `[<modid:name>, <modid:name>, <modid:name> etc]` with the array size being 8 at most. The offerings can be OreDict entries as well as regular items.<br> `entity` is a String representing either the ID of an Entity ("modid:name", "name" in 1.10.2, whatever you would put in the /summon command), or the code path to a Entity class that extends `EntityLivingBase` (essentially any living Entity, "example.path.to.an.EntityClass").<br> `nbt` is a flag that determines if the ritual offerings should be NBT sensitive (eg. you can have it require a specific tag to be present on the inputs, and the ritual won't go through unless that tag is present), this is currently used for the rituals involving Buckets with the various fluids added by the mod (in Minecraft 1.9 and above), as those Items store their specific data in their NBT.<br>
+`customNBT` is a instance of crafttweaker.data.IData containing NBT tags you wish to change on the summoned mob.<br>
 \*This is optional
 
 *Example:* `mods.abyssalcraft.SummonRitual.addRitual("testsummon", 0, -1, 100, false, "minecraft:zombie", [<ore:oreIron>, <minecraft:cobblestone>, <minecraft:stick>]);`
-`game.setLocalization("ac.ritual.testenchantment", "Test Summoning Ritual");`
-`game.setLocalization("ac.ritual.testenchantment.desc", "Testing MineTweaker Summoning Ritual creation! This ritual summons a Zombie!");`
+`game.setLocalization("ac.ritual.testsummon", "Test Summoning Ritual");`
+`game.setLocalization("ac.ritual.testsummon.desc", "Testing MineTweaker Summoning Ritual creation! This ritual summons a Zombie!");`
 
 This would add a Summoning Ritual that requires the base Necronomicon, can be performed anywhere, requires 100 PE, doesn't require a living sacrifice, which summons a Zombie by offering a Iron Ore registered in the Ore Dictionary, a block of Cobblestone and a Stick. For legacy reasons, you don't need to include the `nbt` parameter if you don't intend to have NBT sensitive inputs (as it defaults to not being NBT sensitive). The bits afterwards are for localizing the Ritual name and description (so the ritual page in the Necronomicon has a name and a description).
+
+*Example 2:*`mods.abyssalcraft.SummonRitual.addRitual("testsummon", 0, -1 as int, 100.0 as float, false, "minecraft:zombie", [<ore:oreIron>, <minecraft:cobblestone>, <minecraft:stick>] as crafttweaker.item.IIngredient[], {CustomName: "Test", CustomNameVisible: true} as crafttweaker.data.IData);`
+`game.setLocalization("ac.ritual.testsummon", "Test Summoning Ritual");`
+`game.setLocalization("ac.ritual.testsummon.desc", "Testing MineTweaker Summoning Ritual creation! This ritual summons a Zombie!");`
+
+This would add the same ritual as above, except the Zombie summoned by this one would be named "Test". Some of the casting on the parameters (eg. "blahblah as int") might not be necessary, but I had to do it in order for it to work in my workspace.
 
 If you wanted to, you could replace `minecraft:zombie` (`Zombie` in 1.10.2) with `net.minecraft.entity.monster.EntityZombie` for the same effect, but the String ID is more convenient to use (and the code path one is gonna be phased out in favor of the other).
 
@@ -340,7 +347,7 @@ Which combines the above 2 methods, mapping both a dimension to a book type and 
 
 *Example:* `mods.abyssalcraft.Rituals.mapDimensionToBookTypeAndName(10, 4, "The Beneath");`
 
-There isn't really a reason not to use the combined method right away, but some edge case where only one method is required could pop up in the future ¯\_(ツ)_/¯
+There isn't really a reason not to use the combined method right away, but some edge case where only one method is required could pop up in the future ¯\\\_(ツ)_/¯
 
 ***
 
