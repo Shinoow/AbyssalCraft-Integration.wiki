@@ -88,6 +88,7 @@ Here's a list of useful IDs and whatnot for various objects in AbyssalCraft that
 |Sheep| `abyssalcraft:evilsheep`|
 |Demon Sheep| `abyssalcraft:demonsheep`|
 |Coralium Infested Squid| `abyssalcraft:coraliumsquid`|
+|Dark Offspring| `abyssalcraft:shuboffspring` |
 
 # Rituals
 You can get various information about rituals through the `/acritual` command.
