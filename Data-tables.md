@@ -25,6 +25,8 @@ Here's a list of useful IDs and whatnot for various objects in AbyssalCraft that
 |Dread| `abyssalcraft:dread`|Inflicts the Dread Plague on hit|
 |Light Pierce| `abyssalcraft:light_pierce`|Increases damage against Shadow mobs|
 |Iron Wall| `abyssalcraft:iron_wall`|Reduces the amount of knockback applied when hit by an attack|
+|Sapping| `abyssalcraft:sapping`|Increases the amount of energy a Staff of Rending can drain|
+|Multi-rend| `abyssalcraft:multi_rend`|Drains energy from mobs surrounding the target|
 
 # Potions
 |Name  |ID |
