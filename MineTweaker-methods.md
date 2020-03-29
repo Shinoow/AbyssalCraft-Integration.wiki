@@ -3,7 +3,7 @@ The following information is meant for people who know how to use MineTweaker. I
 
 The integration allows you to add Transmutator recipes, Crystallizer recipes, Creation Rituals, Infusion Rituals, modify information displayed in the Necronomicon and also allows you to add things to the Lesser Shoggoth Block blacklist and Food list.
 
-**Note: this is for 1.8.9+, check the other page for 1.7.10 methods, as some things were different back then**
+**Note: this is for 1.12.2, check the other pages for 1.7.10 respective 1.8.9+ methods, as some things were different back then**
 
 ***
 
@@ -25,6 +25,16 @@ Where: `input` is the input ItemStack that you want to remove a recipe for.
 *Example:* `mods.abyssalcraft.Transmutator.removeTransmutation(<minecraft:dirt>);`
 
 This would remove the recipe we added above, preventing you from transmuting Dirt into Diamonds.
+
+**You can also add fuel**:
+
+`mods.abyssalcraft.Transmutator.addFuel(<fuel>, <burnTime>)`
+
+Where: `fuel` is the ItemStack you want to register as fuel, and `burnTime` is an int is the burn time for the fuel.
+
+*Example:* `mods.abyssalcraft.Transmutator.addFuel(<minecraft:dirt>, 1000);`
+
+This would add Dirt as a fuel source that lasts 1000 ticks.
 
 ***
 
@@ -58,6 +68,16 @@ Where: `input` is the input ItemStack that you want to remove a recipe for.
 *Example:* `mods.abyssalcraft.Crystallizer.removeCrystallization(<minecraft:dirt>);`
 
 This would remove the recipe(s) we added above, preventing you from doing any of the above crystallizations.
+
+**You can also add fuel**:
+
+`mods.abyssalcraft.Crystallizer.addFuel(<fuel>, <burnTime>)`
+
+Where: `fuel` is the ItemStack you want to register as fuel, and `burnTime` is an int is the burn time for the fuel.
+
+*Example:* `mods.abyssalcraft.Crystallizer.addFuel(<minecraft:dirt>, 1000);`
+
+This would add Dirt as a fuel source that lasts 1000 ticks.
 
 ***
 
@@ -424,9 +444,10 @@ This will remove the Materializer recipe for the Elytra.
 ***
 
 ### Crystals are added to the Crystal List this way:<br>
-`mods.abyssalcraft.Materializer.addCrystal(IItemStack stack);`
+`mods.abyssalcraft.Materializer.addCrystal(IItemStack stack, int burnTime*);`
 
-Where: `stack` is an ItemStack containing whatever you want to include in the Crystal List. By adding something to this list, it becomes a valid recipe component for the Materializer, and can conveniently be placed in a Crystal Bag.
+Where: `stack` is an ItemStack containing whatever you want to include in the Crystal List. By adding something to this list, it becomes a valid recipe component for the Materializer, and can conveniently be placed in a Crystal Bag. If you also supply the second argument, `burnTime`, the crystal will be added as fuel for the Crystallizer and Transmutator.
+\*This is optional
 
 **It's very important that you run this method BEFORE using the item/block as a recipe component in a materialization recipe!**
 
@@ -436,7 +457,7 @@ This allows diamonds to be treated as crystals.
 
 ***
 
-### Ritual Stages are added this way (1.11.2+):<br>
+### Ritual Stages are added this way:<br>
 `mods.abyssalcraft.RitualStages.addRitualStage(<stage>, <ritual>);`
 
 Where: `stage` and `ritual` are two Strings, first one representing the stage you want to lock the ritual behind, second the unlocalized name of the ritual (you can use the command `/acritual` in-game to either print out the unlocalized names of all registered rituals in chat or write a list with more detailed information to a text file).
