@@ -18,13 +18,18 @@ This would transmute a block of Dirt into a Diamond, and give you 0.5 exp per bl
 
 **They can also be removed**:
 
-`mods.abyssalcraft.Transmutator.removeTransmutation(<input>);`
+`mods.abyssalcraft.Transmutator.removeTransmutationInput(<input>);`
+`mods.abyssalcraft.Transmutator.removeTransmutationOutput(<output>);`
 
-Where: `input` is the input ItemStack that you want to remove a recipe for.
+Where: `input` is the input ItemStack that you want to remove a recipe for, and `output` is the output ItemStack that you want to remove all recipes for.
 
-*Example:* `mods.abyssalcraft.Transmutator.removeTransmutation(<minecraft:dirt>);`
+*Example:* `mods.abyssalcraft.Transmutator.removeTransmutationInput(<minecraft:dirt>);`
 
 This would remove the recipe we added above, preventing you from transmuting Dirt into Diamonds.
+
+*Example:* `mods.abyssalcraft.Transmutator.removeTransmutationOutput(<minecraft:diamond>);`
+
+This would remove any recipes where the output is a Diamond, including the one we added above.
 
 **You can also add fuel**:
 
@@ -35,6 +40,22 @@ Where: `fuel` is the ItemStack you want to register as fuel, and `burnTime` is a
 *Example:* `mods.abyssalcraft.Transmutator.addFuel(<minecraft:dirt>, 1000);`
 
 This would add Dirt as a fuel source that lasts 1000 ticks.
+
+**You can also remove fuel**:
+
+`mods.abyssalcraft.Transmutator.removeFuel(<fuel>)`
+
+Where: `fuel` is the ItemStack you want to remove from fuels.
+
+*Example:* `mods.abyssalcraft.Transmutator.removeFuel(<minecraft:dirt>);`
+
+This would remove Dirt from being a fuel source.
+
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.Transmutator.removeAll();`
+
+This would remove all registered Transmutator recipes.
 
 ***
 
@@ -61,13 +82,18 @@ This would crystallize a block of Dirt into 3 Crystallized Iron Shards, 2 Crysta
 
 **They can also be removed**:
 
-`mods.abyssalcraft.Crystallizer.removeCrystallization(<input>);`
+`mods.abyssalcraft.Crystallizer.removeCrystallizationInput(<input>);`
+`mods.abyssalcraft.Crystallizer.removeCrystallizationOutput(<output>);`
 
-Where: `input` is the input ItemStack that you want to remove a recipe for.
+Where: `input` is the input ItemStack that you want to remove a recipe for, and `output` is the output ItemStack that you want to remove all recipes for.
 
-*Example:* `mods.abyssalcraft.Crystallizer.removeCrystallization(<minecraft:dirt>);`
+*Example:* `mods.abyssalcraft.Crystallizer.removeCrystallizationInput(<minecraft:dirt>);`
 
 This would remove the recipe(s) we added above, preventing you from doing any of the above crystallizations.
+
+*Example:* `mods.abyssalcraft.Crystallizer.removeCrystallizationOutput(<abyssalcraft:crystalshard:0>);`
+
+This would remove any recipe where the output is Crystallized Iron Shards, including the one we added above.
 
 **You can also add fuel**:
 
@@ -78,6 +104,22 @@ Where: `fuel` is the ItemStack you want to register as fuel, and `burnTime` is a
 *Example:* `mods.abyssalcraft.Crystallizer.addFuel(<minecraft:dirt>, 1000);`
 
 This would add Dirt as a fuel source that lasts 1000 ticks.
+
+**You can also remove fuel**:
+
+`mods.abyssalcraft.Crystallizer.removeFuel(<fuel>)`
+
+Where: `fuel` is the ItemStack you want to remove from fuels.
+
+*Example:* `mods.abyssalcraft.Crystallizer.removeFuel(<minecraft:dirt>);`
+
+This would remove Dirt from being a fuel source.
+
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.Crystallizer.removeAll();`
+
+This would remove all registered Crystallizer recipes.
 
 ***
 
@@ -103,6 +145,12 @@ Where: `output` is the Object output of the ritual(s) you want to remove.
 
 This would remove the ritual we added above, preventing people from turning coal into diamonds through a Creation Ritual.
 
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.CreationRitual.removeAll();`
+
+This would remove all registered Creation Ritual recipes.
+
 ***
 
 ### Infusion Rituals are added this way:<br>
@@ -126,6 +174,12 @@ Where: `output` is the Object output of the ritual(s) you want to remove.
 *Example:* `mods.abyssalcraft.InfusionRitual.removeRitual(<minecraft:diamond>);`
 
 This would remove the ritual we added above, preventing people from turning coal into diamonds through a Infusion Ritual.
+
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.InfusionRitual.removeAll();`
+
+This would remove all registered Infusion Ritual recipes.
 
 ***
 
@@ -160,6 +214,13 @@ Where: `output` is the ID of the Potion output of the ritual(s) you want to remo
 
 This would remove the rituals we added above, resulting in there not being any rituals for applying the Speed Potion Effect.
 
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.PotionRitual.removeAll();`
+`mods.abyssalcraft.PotionAoERitual.removeAll();`
+
+This would remove all registered Potion/AoE Potion Ritual recipes.
+
 ***
 
 ### Enchantment Rituals are added this way:<br>
@@ -183,6 +244,12 @@ Where: `output` is the Enchantment ID used in the enchantment ritual(s) you want
 *Example:* `mods.abyssalcraft.EnchantmentRitual.removeRitual(<minecraft:sharpness>);`
 
 This would remove the ritual we added above, resulting in there not being any rituals for applying the Sharpness Enchantment.
+
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.EnchantmentRitual.removeAll();`
+
+This would remove all registered Enchantment Ritual recipes.
 
 ***
 
@@ -216,6 +283,12 @@ Where: `entity` is either the Entity ID ("modid:name" or "name") or the code pat
 *Example:* `mods.abyssalcraft.SummonRitual.removeRitual(<minecraft:zombie>);`
 
 This would remove the ritual we added above, resulting in there not being any rituals for summoning Zombies.
+
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.SummonRitual.removeAll();`
+
+This would remove all registered Summoning Ritual recipes.
 
 ***
 
@@ -329,6 +402,12 @@ Where: `input` is the input ItemStack that you want to remove a recipe for.
 
 This would remove the recipe we added above, preventing you from upgrading Planks to Cobblestone.
 
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.UpgradeKit.removeAll();`
+
+This would remove all registered Upgrade Kit recipes.
+
 ***
 
 ### Gateway Key Overrides are added this way:<br>
@@ -420,26 +499,52 @@ This sets the offerings for the Oblivion Catalyst rituals to Coal and Dirt.
 
 This replaces the any offering of Dirt with Diamonds (provided there was any Dirt to replace) in the Oblivion Catalyst ritual. As neither of them were NBT sensitive, it wasn't set to check for NBT sensitivity prior to the replacement.
 
+### You can also remove any ritual by its name:
+
+`mods.abyssalcraft.Rituals.removeRitual(String name);`
+
+Where: `name` is the unlocalized name of the ritual (can be fetched through the `/acritual` command, don't include the "ac.ritual." prefix)
+
+*Example:* `mods.abyssalcraft.Rituals.removeRitual("respawnJzahar");`
+
+This would remove the "Ritual of Reversed Time" (used to respawn J'zahar if you failed to obtain the Essence of The Gatekeeper). I wouldn't recommend removing this particular ritual, but you could.
+
+### You can also remove all Ritual recipes:
+
+`mods.abyssalcraft.Rituals.removeAll();`
+
+This would remove all registered Ritual recipes (including ones you can't create through the CraftTweaker integration).
+
 ***
 
 ### Materializer recipes are added this way:<br>
-`mods.abyssalcraft.Materializer.addMaterialization(IItemStack output, IItemStack[] input);`
+`mods.abyssalcraft.Materializer.addMaterialization(IIngredient output, IItemStack[] input);`
 
-Where: `output` is what the Materializer should produce from the `input` array (which can have a maximum size of 5, **where any input has to be a crystal**, which can easily be checked either by the script throwing errors or the item/block can be placed in a crystal bag, look a bit further down for a method used to make something count as a crystal).
+Where: `output` is what the Materializer should produce from the `input` array (which can have a maximum size of 5, **where any input has to be a crystal**, which can easily be checked either by the script throwing errors or the item/block can be placed in a crystal bag, look a bit further down for a method used to make something count as a crystal). The `output` can either be an ItemStack or an Ore Dictionary ingredient (in which case everything tied to that Ore Dictionary name would get the same Materialization recipe). The wildcard value (*) is also supported (so a block with subtypes would get a Materialization recipe for each subtype).
 
-*Example:* `mods.abyssalcraft.Materializer.addMaterialization(<minecraft:dirt>, [<abyssalcraft:crystal:4>, <abyssalcraft:crystalshard:10>*4]);`
+*Example:* `mods.abyssalcraft.Materializer.addMaterialization(<minecraft:dirt:*>, [<abyssalcraft:crystal:4>, <abyssalcraft:crystalshard:10>*4]);`
 
-This will enable you to materialize dirt from 1 Crystallized Oxygen and 4 Crystallized Methane Shards.
+This will enable you to materialize Dirt (and its subtypes Podzol and Coarse Dirt) from 1 Crystallized Oxygen and 4 Crystallized Methane Shards.
+
+*Example:* `mods.abyssalcraft.Materializer.addMaterialization(<ore:oreCopper>, [<abyssalcraft:crystal:17>])`
+
+This will enable you to materializer any Copper Ore added to the Ore Dictionary from 1 Crystallized Copper.
 
 **They can also be removed**:
 
 `mods.abyssalcraft.Materializer.removeMaterialization(IItemStack output);`
 
-Where: `output` is the materialization result you wish to remove the recipe for.
+Where: `output` is the materialization result you wish to remove the recipe for. This supports the wildcard value (*), so if you supply that, any subtype of the Item/Block will also be removed from the recipes.
 
 *Example:* `mods.abyssalcraft.Materializer.removeMaterialization(<minecraft:elytra>);`
 
 This will remove the Materializer recipe for the Elytra.
+
+**You can also remove all recipes**:
+
+`mods.abyssalcraft.Materializer.removeAll();`
+
+This would remove all registered Materializer recipes.
 
 ***
 
