@@ -1,7 +1,8 @@
 Through the integration, you can add/remove recipes, add/remove fuel, and finally remove all recipes.
 
 
-### Adding recipes:
+### Adding recipes
+
 `mods.abyssalcraft.Transmutator.addTransmutation(<input>, <output>, <exp>);`
 
 Where: `input` and `output` are ItemStacks, and `exp` is a float.
@@ -12,7 +13,8 @@ This would transmute a block of Dirt into a Diamond, and give you 0.5 exp per bl
 
 ***
 
-### Removing recipes:
+### Removing recipes
+
 `mods.abyssalcraft.Transmutator.removeTransmutationInput(<input>);`
 `mods.abyssalcraft.Transmutator.removeTransmutationOutput(<output>);`
 
@@ -28,7 +30,7 @@ This would remove any recipes where the output is a Diamond, including the one w
 
 ***
 
-### Adding fuel:
+### Adding fuel
 
 `mods.abyssalcraft.Transmutator.addFuel(<fuel>, <burnTime>)`
 
@@ -40,7 +42,7 @@ This would add Dirt as a fuel source that lasts 1000 ticks.
 
 ***
 
-### Remove fuel:
+### Remove fuel
 
 `mods.abyssalcraft.Transmutator.removeFuel(<fuel>)`
 
@@ -52,7 +54,7 @@ This would remove Dirt from being a fuel source.
 
 ***
 
-### Remove all recipes:
+### Remove all recipes
 
 `mods.abyssalcraft.Transmutator.removeAll();`
 
