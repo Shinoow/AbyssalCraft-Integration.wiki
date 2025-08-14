@@ -83,3 +83,27 @@ It should be noted that not all Chapter identifiers are used in every NecroData 
 * gettingstarted
 * potentialenergy
 * enchantments
+
+***
+
+### Mapping Dimension Names to the Necronomicon
+
+`mods.abyssalcraft.Rituals.mapDimensionToName(<dim>, <name>);`
+
+Where: `dim` is the Integer ID of the dimension, and `name` is a String representing the name of the dimension.
+
+*Example:* `mods.abyssalcraft.Rituals.mapDimensionToName(10, "The Beneath);`
+
+This maps The Beneath (yadda yadda default dim ID) to be displayed in the Necronomicon as "The Beneath" for dimension-specific rituals.
+
+***
+
+### Map both Book Type and Name to a Dimension
+
+`mods.abyssalcraft.Rituals.mapDimensionToBookTypeAndName(<dim>, <bookType>, <name>);`
+
+Which combines the above 2 methods, mapping both a dimension to a book type and the same dimension to a name displayed for dimension-specific rituals.
+
+*Example:* `mods.abyssalcraft.Rituals.mapDimensionToBookTypeAndName(10, 4, "The Beneath");`
+
+There isn't really a reason not to use the combined method right away, but some edge case where only one method is required could pop up in the future ¯\\\_(ツ)_/¯
