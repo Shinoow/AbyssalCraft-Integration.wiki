@@ -192,3 +192,15 @@ This would remove the ritual we added above, resulting in there not being any ri
 
 This would remove all registered Summoning Ritual recipes.
 
+***
+
+### Expanding Ritual Functionality to additional dimensions
+
+`mods.abyssalcraft.Rituals.mapDimensionToBookType(<dim>, <bookType>);`
+
+Where: `dim` and `bookType` are Integers, first one representing the ID of the dimension you want to add ritual functionality to (can't be -1 or 1), and the second represents the minimum Necronomicon book type required for any ritual functionality (0 = Normal, 1 = Abyssal Wasteland, 2 = Dreadlands, 3 = Omothol and 4 = Abyssalnomicon).
+
+*Example:* `mods.abyssalcraft.Rituals.mapDimensionToBookType(10, 4);`
+
+This maps The Beneath (again, default dim ID 10) to the Abyssalnomicon, allowing that to be used for ritual functionality inside that dimension.
+
