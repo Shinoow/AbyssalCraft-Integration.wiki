@@ -275,3 +275,15 @@ This would remove the "Ritual of Reversed Time" (used to respawn J'zahar if you 
 `mods.abyssalcraft.Rituals.removeAll();`
 
 This would remove all registered Rituals (including ones you can't create through the CraftTweaker integration).
+***
+
+### Adding Ritual Stages
+`mods.abyssalcraft.RitualStages.addRitualStage(<stage>, <ritual>);`
+
+Where: `stage` and `ritual` are two Strings, first one representing the stage you want to lock the ritual behind, second the unlocalized name of the ritual (you can use the command `/acritual` in-game to either print out the unlocalized names of all registered rituals in chat or write a list with more detailed information to a text file).
+
+**This feature requires that the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is installed!**
+
+*Example:* `mods.abyssalcraft.RitualStages.addRitualStage("one", "transmutationGem");`
+
+This would lock the ritual for creating a Transmutation Gem to those that haven't advanced to stage `one`.
