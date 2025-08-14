@@ -5,6 +5,8 @@ The integration allows you to add Transmutator recipes, Crystallizer recipes, Cr
 
 **Note: this is for 1.12.2, check the other pages for 1.7.10 respective 1.8.9+ methods, as some things were different back then**
 
+**For a more organized layout of the same information, check the pages prefixed with CraftTweaker!**
+
 ***
 
 ### Transmutator recipes are added this way:<br>
